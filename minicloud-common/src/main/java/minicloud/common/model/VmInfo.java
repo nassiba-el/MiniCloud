@@ -16,5 +16,14 @@ public record VmInfo(String id, VmSpec spec, String nodeId, String ownerId,
             throw new IllegalArgumentException("Owner ID cannot be null or blank");
         if (state == null)
             throw new IllegalArgumentException("State cannot be null");
+        // containerId peut être null : le conteneur n'existe pas encore en PENDING
+    }
+
+    public VmInfo withState(VmState newState) {
+        return new VmInfo(id, spec, nodeId, ownerId, newState, containerId);
+    }
+
+    public VmInfo withContainer(String newContainerId) {
+        return new VmInfo(id, spec, nodeId, ownerId, state, newContainerId);
     }
 }
